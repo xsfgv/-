@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时节厨房 · 十二道节令菜</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23B03A2E'/%3E%3Cpath d='M12 34h40c0 10-9 17-20 17S12 44 12 34z' fill='%23F3E7D4'/%3E%3Cpath d='M20 26c0-6 4-6 4 0M30 24c0-8 5-8 5 0M40 26c0-6 4-6 4 0' stroke='%23F3E7D4' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ===== 基础与色板 ===== */
+:root{
+  --paper:#F2E5D0;
+  --paper-2:#EADCC2;
+  --paper-3:#FBF4E6;
+  --ink:#2A241E;
+  --ink-soft:#5C4C3C;
+  --ink-mute:#8A7861;
+  --red:#B03A2E;
+  --red-deep:#8A2A20;
+  --green:#2E5B4E;
+  --gold:#C29B4A;
+  --indigo:#2B3A55;
+  --line:rgba(96,70,46,.28);
+  --line-soft:rgba(96,70,46,.16);
+  --font-display:"Kaiti SC","KaiTi","STKaiti","Songti SC","SimSun",serif;
+  --font-body:"Songti SC","SimSun","Source Han Serif SC","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.7;
+  background:
+    radial-gradient(1100px 560px at 8% -12%, #FCF3E3 0%, rgba(252,243,227,0) 62%),
+    radial-gradient(900px 520px at 102% -6%, #EFDFC2 0%, rgba(239,223,194,0) 58%),
+    var(--paper);
+  min-height:100vh;
+}
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120,90,58,.04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120,90,58,.03) 0 1px, transparent 1px 4px);
+  mix-blend-mode:multiply;
+}
+.asset-bed{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;}
+.audio-bed{display:none;}
+.sound-bar{
+  position:sticky;top:0;z-index:40;
+  display:flex;justify-content:flex-end;gap:8px;
+  max-width:1140px;margin:0 auto;padding:12px 22px 6px;
+  background:linear-gradient(180deg,rgba(242,229,208,.97) 0%,rgba(242,229,208,.86) 68%,rgba(242,229,208,0) 100%);
+}
+.snd-btn{
+  font-family:var(--font-display);font-size:13px;letter-spacing:.1em;color:var(--ink-soft);
+  background:transparent;border:1px solid var(--line-soft);border-radius:3px;
+  padding:7px 12px;min-height:34px;cursor:pointer;transition:.18s ease;
+}
+.snd-btn:hover{border-color:var(--red);color:var(--red);}
+.snd-btn.is-off{color:var(--ink-mute);opacity:.68;}
+#app{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:34px 22px 60px;}
+.screen{display:none;}
+.screen.is-active{display:block;animation:softIn .5s ease both;}
+@keyframes softIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+h1,h2,h3,h4,.btn,.ing,.chef-name,.dish-name,.seal,.steps-nav span{font-family:var(--font-display);}
+
+/* ===== 按钮 ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:17px;letter-spacing:.14em;color:#FBF2E0;
+  background:linear-gradient(180deg,#B8422F 0%,#98301F 100%);
+  border:1px solid #6E1F17;border-radius:4px;
+  padding:12px 30px;min-height:46px;cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 0 rgba(90,26,18,.35);
+  transition:filter .2s,transform .12s;
+}
+.btn:hover{filter:brightness(1.07);}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 1px 0 rgba(90,26,18,.35);}
+.btn:disabled{background:#D6C7AE;border-color:#BFAE94;color:#8B7C67;box-shadow:none;cursor:not-allowed;}
+.btn.ghost{
+  color:var(--ink);background:transparent;border:1px solid var(--line);
+  box-shadow:none;letter-spacing:.1em;
+}
+.btn.ghost:hover{background:#FFF8EA;border-color:var(--red);color:var(--red);}
+.btn.sm{font-size:15px;padding:9px 18px;min-height:40px;}
+
+/* ===== 印章与标签 ===== */
+.seal{
+  display:inline-grid;place-items:center;
+  background:var(--red);color:#FBEFDC;border-radius:3px;
+  writing-mode:vertical-rl;letter-spacing:.14em;
+  font-size:12px;line-height:1.15;padding:5px 4px;
+  box-shadow:0 0 0 1px rgba(138,42,32,.35) inset;
+  transform:rotate(-5deg);
+}
+.kicker{
+  font-family:var(--font-display);
+  font-size:13px;letter-spacing:.42em;color:var(--ink-mute);
+  margin:0;
+}
+.hr{
+  display:flex;align-items:center;gap:12px;color:var(--ink-mute);
+  font-size:12px;letter-spacing:.3em;
+}
+.hr::before,.hr::after{content:"";height:1px;background:var(--line);flex:1;}
+
+/* ===== 开场 ===== */
+.hero{display:grid;grid-template-columns:96px minmax(0,1fr) 76px;gap:34px;align-items:start;}
+.hero-side{
+  writing-mode:vertical-rl;align-self:end;justify-self:end;
+  font-family:var(--font-display);font-size:13px;letter-spacing:.52em;
+  color:rgba(92,76,60,.42);padding-bottom:10px;user-select:none;
+}
+.hero-title{
+  writing-mode:vertical-rl;text-orientation:upright;
+  margin:0;font-size:clamp(46px,7vw,68px);font-weight:400;
+  letter-spacing:.16em;line-height:1.05;color:var(--ink);
+  padding-bottom:8px;
+}
+.hero-title em{font-style:normal;color:var(--red);}
+.hd-rule{width:1px;height:76px;background:var(--line);margin:14px auto 0;}
+.hero-body{padding-top:4px;}
+.hero-lead{
+  font-family:var(--font-display);font-size:21px;line-height:2.05;margin:14px 0 0;
+  color:#4A3C2E;letter-spacing:.06em;
+}
+.hero-lead b{color:var(--red);font-weight:400;}
+.pick-line{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px;}
+.pick-line h2{font-size:20px;font-weight:400;margin:0;letter-spacing:.12em;}
+.pick-line span{font-size:13px;color:var(--ink-mute);}
+
+.pick-row{display:flex;gap:26px;align-items:stretch;}
+.chefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;flex:0 1 600px;max-width:600px;}
+.howto{flex:1 1 auto;min-width:0;border-left:1px solid var(--line);padding-left:22px;display:flex;flex-direction:column;}
+.howto h3{margin:0 0 12px;font-size:17px;letter-spacing:.24em;color:var(--ink-soft);font-weight:400;}
+.howto ol{margin:0;padding:0;list-style:none;}
+.howto li{display:flex;gap:9px;font-size:13.5px;line-height:1.95;color:var(--ink-mute);}
+.howto li b{font-family:var(--font-display);font-weight:400;color:var(--ink);font-size:15px;}
+.howto-note{margin:auto 0 0;font-size:12.5px;line-height:1.85;color:var(--ink-mute);border-top:1px dashed var(--line-soft);padding-top:10px;}
+.chef-card{
+  position:relative;display:block;padding:0;text-align:left;cursor:pointer;
+  background:var(--paper-3);border:1px solid var(--line);border-radius:5px;
+  overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  font-family:inherit;
+}
+.chef-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;}
+.chef-card .chef-meta{display:block;padding:12px 14px 14px;border-top:1px solid var(--line-soft);}
+.chef-name{display:block;font-size:21px;letter-spacing:.1em;color:var(--ink);}
+.chef-desc{display:block;font-size:13px;color:var(--ink-mute);margin-top:2px;}
+.chef-card:hover{transform:translateY(-4px);border-color:var(--red);}
+.chef-card.is-on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset,0 10px 26px -18px rgba(138,42,32,.9);}
+.chef-card .pick-seal{
+  position:absolute;top:10px;right:10px;opacity:0;transform:rotate(-8deg) scale(.8);
+  transition:.25s ease;font-size:12px;padding:5px 4px;
+}
+.chef-card.is-on .pick-seal{opacity:1;transform:rotate(-8deg) scale(1);}
+
+.hero-actions{display:flex;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap;}
+.hero-note{font-size:13px;color:var(--ink-mute);letter-spacing:.06em;}
+.foot-note{
+  margin-top:48px;padding-top:16px;border-top:1px solid var(--line-soft);
+  font-size:13px;color:var(--ink-mute);letter-spacing:.08em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+
+/* ===== 菜品列表 ===== */
+.map-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:16px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+.map-title{display:flex;align-items:baseline;gap:14px;}
+.map-title h2{margin:0;font-size:30px;font-weight:400;letter-spacing:.12em;}
+.map-title small{font-size:13px;color:var(--ink-mute);letter-spacing:.1em;}
+.map-side{display:flex;align-items:center;gap:18px;}
+.counter{font-family:var(--font-display);font-size:15px;letter-spacing:.08em;color:var(--ink-soft);}
+.counter b{font-size:24px;color:var(--red);font-weight:400;margin:0 2px;}
+
+.dish-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px;}
+.dish-card{
+  position:relative;text-align:left;cursor:pointer;padding:0;font-family:inherit;
+  background:var(--paper-3);border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.dish-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s ease;}
+.dish-card:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 14px 28px -22px rgba(42,36,30,.9);}
+.dish-card:hover img{transform:scale(1.04);}
+.dish-meta{padding:11px 13px 13px;border-top:1px solid var(--line-soft);}
+.dish-name{display:block;font-size:21px;line-height:1.3;letter-spacing:.08em;}
+.dish-fest{display:block;font-size:12px;color:var(--ink-mute);letter-spacing:.1em;margin-top:3px;}
+.dish-stars{display:flex;gap:3px;margin-top:8px;}
+.dish-stars svg{width:13px;height:13px;}
+.dish-stars .off{opacity:.22;}
+.dcard-seal{position:absolute;top:9px;left:9px;font-size:11px;padding:4px 3px;}
+.dish-card.locked img{filter:grayscale(.3) sepia(.08) opacity(.88);}
+
+/* ===== 做菜台 ===== */
+.cook-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+.cook-id{display:flex;align-items:center;gap:12px;}
+.cook-id h2{margin:0;font-size:26px;font-weight:400;letter-spacing:.1em;}
+.cook-id .fest{font-size:13px;color:var(--ink-mute);letter-spacing:.1em;border-left:1px solid var(--line);padding-left:12px;}
+.steps-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.steps-nav span{
+  font-size:13px;letter-spacing:.1em;color:var(--ink-mute);
+  padding:5px 10px;border:1px solid transparent;border-radius:3px;
+}
+.steps-nav span.is-on{color:#FBF2E0;background:var(--red);border-color:var(--red-deep);}
+.steps-nav span.is-done{color:var(--green);border-color:var(--line-soft);}
+.steps-nav i{width:10px;height:1px;background:var(--line);display:block;}
+
+.cook-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:18px;margin-top:20px;align-items:stretch;}
+.stage-card{position:relative;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#E6D6BA;min-height:420px;}
+.stage-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.stage-veil{position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,rgba(243,231,212,0),rgba(243,231,212,.52) 62%,rgba(247,238,222,.9));}
+.pot-empty{font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--ink-mute);background:rgba(251,244,230,.82);border:1px dashed var(--line);padding:5px 14px;border-radius:2px;}
+.stage-label{position:absolute;top:12px;left:12px;font-family:var(--font-display);font-size:12px;letter-spacing:.3em;color:#FBF2E0;background:rgba(42,36,30,.5);padding:3px 8px;border-radius:2px;}
+.pot-row{position:absolute;left:0;right:0;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 14px;}
+.ing-chip{
+  font-family:var(--font-display);font-size:14px;letter-spacing:.06em;
+  background:#FFF9EC;border:1px solid var(--line);border-radius:3px;padding:5px 11px;
+  animation:dropIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes dropIn{from{opacity:0;transform:translateY(-16px) scale(.9)}to{opacity:1;transform:none}}
+.steam{position:absolute;left:12%;top:14%;width:140px;height:150px;pointer-events:none;}
+.steam i{position:absolute;bottom:0;width:22px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);filter:blur(3px);animation:rise 3.6s infinite ease-in;}
+.steam i:nth-child(1){left:6px;animation-delay:0s;}
+.steam i:nth-child(2){left:48px;animation-delay:1.1s;height:76px;}
+.steam i:nth-child(3){left:92px;animation-delay:2.2s;}
+@keyframes rise{0%{transform:translateY(24px) scale(.65);opacity:0}28%{opacity:.9}100%{transform:translateY(-84px) scale(1.3);opacity:0}}
+
+.work-card{border:1px solid var(--line);background:var(--paper-3);border-radius:5px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px;}
+.chef-note{display:flex;gap:11px;align-items:flex-start;padding-bottom:12px;border-bottom:1px dashed var(--line);}
+.chef-note img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line);flex:none;background:#EFE2CB;}
+.speech{position:relative;background:#FFF8E9;border:1px solid var(--line-soft);border-radius:4px;padding:8px 11px;font-size:14px;line-height:1.7;color:var(--ink-soft);flex:1;min-width:0;}
+.speech::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;background:#FFF8E9;border-left:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);transform:rotate(45deg);}
+.speech b{color:var(--red);font-weight:400;}
+
+.stage-title{font-size:22px;margin:0;letter-spacing:.1em;font-weight:400;}
+.stage-hint{font-size:14px;color:var(--ink-mute);margin:-6px 0 0;line-height:1.75;}
+.stage-body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+
+.pool{display:flex;flex-wrap:wrap;gap:10px;}
+.ing{
+  font-size:16px;letter-spacing:.06em;color:var(--ink);
+  background:#FFF9EC;border:1px solid var(--line);border-radius:3px;
+  padding:11px 15px;min-height:44px;cursor:pointer;transition:.18s ease;
+}
+.ing:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px);}
+.ing.is-on{border-color:var(--green);color:var(--green);background:#EFF4EC;}
+.ing.is-used{opacity:.3;pointer-events:none;}
+.ing.is-wrong{animation:shake .42s;border-color:var(--red);color:var(--red);}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+.step-pool{display:flex;flex-direction:column;gap:9px;}
+.step-item{
+  display:flex;align-items:center;gap:10px;text-align:left;
+  font-family:var(--font-display);font-size:16px;letter-spacing:.06em;
+  background:#FFF9EC;border:1px solid var(--line);border-radius:3px;
+  padding:10px 13px;min-height:46px;cursor:pointer;transition:.18s ease;
+}
+.step-item:hover{border-color:var(--red);color:var(--red);transform:translateX(3px);}
+.step-item .no{
+  flex:none;width:22px;height:22px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:50%;font-size:12px;color:var(--ink-mute);
+}
+.step-item.is-done{color:var(--green);border-color:rgba(46,91,78,.35);background:#F0F4EC;opacity:.75;pointer-events:none;}
+.step-item.is-done .no{border-color:var(--green);color:var(--green);}
+.step-item.is-wrong{animation:shake .42s;border-color:var(--red);}
+
+.fire-wrap{display:flex;flex-direction:column;gap:10px;}
+.fire-track{position:relative;height:52px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(96,70,46,.06) 0 1px,transparent 1px 26px),#FFF9EC;}
+.fire-zone{position:absolute;top:0;bottom:0;background:rgba(194,155,74,.3);border-left:1px solid var(--gold);border-right:1px solid var(--gold);}
+.fire-zone span{position:absolute;top:3px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:#8A6B23;white-space:nowrap;}
+.fire-needle{position:absolute;top:-2px;bottom:-2px;width:4px;background:var(--red);box-shadow:0 0 8px rgba(176,58,46,.45);}
+.fire-needle::after{
+  content:"";position:absolute;top:50%;left:50%;width:11px;height:11px;border-radius:50%;
+  background:#FFF9EC;border:2px solid var(--red);transform:translate(-50%,-50%);
+}
+.fire-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-mute);letter-spacing:.14em;}
+.fire-result{font-family:var(--font-display);font-size:16px;letter-spacing:.1em;min-height:24px;}
+
+.garnish-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.garnish{
+  font-family:var(--font-display);font-size:16px;letter-spacing:.06em;
+  padding:12px 13px;min-height:46px;cursor:pointer;
+  background:#FFF9EC;border:1px solid var(--line);border-radius:3px;transition:.18s ease;
+}
+.garnish:hover{border-color:var(--red);color:var(--red);}
+.garnish.is-on{border-color:var(--gold);background:#FBF1DA;color:#7E5C18;}
+
+.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line-soft);flex-wrap:wrap;}
+.foot-tip{font-size:13px;color:var(--ink-mute);letter-spacing:.06em;}
+.cook-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);
+  font-size:13px;color:var(--ink-mute);letter-spacing:.08em;flex-wrap:wrap;
+}
+.cook-foot b{font-family:var(--font-display);font-size:20px;color:var(--red);font-weight:400;margin-left:5px;}
+
+/* ===== 出菜 ===== */
+.done-card{display:grid;grid-template-columns:0.95fr 1fr;gap:26px;margin-top:22px;border:1px solid var(--line);background:var(--paper-3);border-radius:5px;padding:22px;}
+.dish-hero{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper-2);align-self:start;}
+.dish-hero img{width:100%;display:block;animation:plateIn .8s cubic-bezier(.2,.9,.2,1) both;}
+@keyframes plateIn{from{opacity:0;transform:scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
+.dish-hero .seal{position:absolute;top:12px;right:12px;font-size:12px;}
+.stars-big{display:flex;gap:6px;align-items:center;}
+.stars-big svg{width:22px;height:22px;}
+.stars-big .off{opacity:.2;}
+.stars-big em{font-style:normal;font-size:13px;color:var(--ink-mute);letter-spacing:.1em;margin-left:8px;}
+.info h2{font-size:38px;font-weight:400;margin:0 0 2px;letter-spacing:.12em;line-height:1.2;}
+.info .fest-line{font-size:13px;letter-spacing:.22em;color:var(--ink-mute);}
+.tagline{font-family:var(--font-display);font-size:18px;color:var(--red);margin:14px 0 18px;letter-spacing:.1em;}
+.intro-block{border-top:1px dashed var(--line);padding-top:11px;margin-top:11px;}
+.intro-block h4{margin:0 0 3px;font-size:15px;color:var(--green);letter-spacing:.2em;font-weight:400;}
+.intro-block p{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink-soft);}
+.done-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;}
+
+/* ===== 提示 ===== */
+#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(16px);z-index:60;
+  background:rgba(42,36,30,.93);color:#F8EEDC;font-size:14px;letter-spacing:.06em;
+  padding:11px 22px;border-radius:3px;opacity:0;pointer-events:none;transition:.3s ease;max-width:86vw;text-align:center;}
+#toast.is-on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .hero{grid-template-columns:92px minmax(0,1fr);gap:24px;}
+  .hero-side{display:none;}
+  .pick-row{display:block;}
+  .howto{display:none;}
+  .chefs{max-width:none;flex:none;}
+  .dish-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .cook-grid{grid-template-columns:1fr;}
+  .stage-card{min-height:230px;}
+  .done-card{grid-template-columns:1fr;gap:18px;}
+}
+@media (max-width:680px){
+  #app{padding:24px 16px 48px;}
+  .hero{grid-template-columns:1fr;gap:18px;}
+  .hero-title{writing-mode:horizontal-tb;font-size:44px;letter-spacing:.1em;display:flex;align-items:baseline;gap:8px;}
+  .hd-rule{display:none;}
+  .chefs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .hero-lead{font-size:17px;line-height:1.9;}
+  .dish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .dish-name{font-size:19px;}
+  .map-title h2{font-size:24px;}
+  .cook-id .fest{display:none;}
+  .info h2{font-size:30px;}
+  .garnish-row{grid-template-columns:1fr;}
+  .stage-card{min-height:200px;}
+}
+@media (max-width:420px){
+  .chefs{grid-template-columns:1fr;}
+  .chef-card{display:grid;grid-template-columns:96px 1fr;align-items:center;}
+  .chef-card img{aspect-ratio:1/1;height:96px;}
+  .chef-card .chef-meta{border-top:0;border-left:1px solid var(--line-soft);}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="sound-bar" aria-label="声音开关">
+  <button class="snd-btn" type="button" id="btnMusic" data-act="toggle-music" aria-pressed="true">音乐 开</button>
+  <button class="snd-btn" type="button" id="btnSound" data-act="toggle-sound" aria-pressed="true">音效 开</button>
+</div>
+<div id="app">
+
+  <!-- ===== 视图：开场选小厨师 ===== -->
+  <section id="screen-start" class="screen is-active">
+    <div class="hero">
+      <div>
+        <h1 class="hero-title">时节<em>厨房</em></h1>
+        <div class="hd-rule"></div>
+      </div>
+      <div class="hero-body">
+        <p class="kicker">十道节令 · 十二道家常</p>
+        <p class="hero-lead">从腊八到重阳，跟着节气下一回厨。<br>备料、掌火、摆盘，把一道菜端上桌，<br>再读一页它背后的故事。</p>
+
+        <div class="pick-line">
+          <h2>挑一位小厨师</h2>
+          <span>各有各的手艺</span>
+        </div>
+        <div class="pick-row">
+        <div class="chefs" id="chefs">
+          <button class="chef-card" data-chef="boy" type="button">
+            <img src="assets/chef-boy.jpg" alt="小厨师阿福">
+            <span class="seal pick-seal">选定</span>
+            <span class="chef-meta">
+              <span class="chef-name">阿福</span>
+              <span class="chef-desc">手稳，火候拿得住</span>
+            </span>
+          </button>
+          <button class="chef-card" data-chef="girl" type="button">
+            <img src="assets/chef-girl.jpg" alt="小厨师阿巧">
+            <span class="seal pick-seal">选定</span>
+            <span class="chef-meta">
+              <span class="chef-name">阿巧</span>
+              <span class="chef-desc">心细，摆盘有想法</span>
+            </span>
+          </button>
+        </div>
+        <aside class="howto">
+          <h3>四步成菜</h3>
+          <ol>
+            <li><span><b>备料</b>　从案板上挑出这道菜要用的料</span></li>
+            <li><span><b>下锅</b>　把工序按先后次序排对</span></li>
+            <li><span><b>掌火</b>　火苗走到金区时起锅</span></li>
+            <li><span><b>摆盘</b>　添一样点缀，端上桌</span></li>
+          </ol>
+          <p class="howto-note">做对得星，做错扣分；每道菜出锅附一页食帖。</p>
+        </aside>
+      </div>
+
+        <div class="hero-actions">
+          <button class="btn" id="btnStart" type="button" disabled>进厨房</button>
+          <span class="hero-note" id="startNote">先挑一位小厨师</span>
+        </div>
+      </div>
+      <div class="hero-side" aria-hidden="true">腊八　小年　立春　清明　端午　七夕　中秋　重阳</div>
+    </div>
+    <footer class="foot-note">
+      <span>十二道菜 · 十道节令 · 每道菜做完附一页「食帖」</span>
+      <span>进度保存在本机浏览器</span>
+    </footer>
+  </section>
+
+  <!-- ===== 视图：菜品单 ===== -->
+  <section id="screen-map" class="screen"></section>
+
+  <!-- ===== 视图：做菜台 ===== -->
+  <section id="screen-cook" class="screen"></section>
+
+  <!-- ===== 视图：出菜与食帖 ===== -->
+  <section id="screen-done" class="screen"></section>
+
+  <!-- 静态声明一次素材路径，供发布链路收集；界面展示复用同一地址 -->
+  <div class="asset-bed" aria-hidden="true">
+    <img src="assets/kitchen.jpg" alt="" loading="lazy">
+    <img src="assets/jiaozi.jpg" alt="" loading="lazy">
+    <img src="assets/niangao.jpg" alt="" loading="lazy">
+    <img src="assets/babaofan.jpg" alt="" loading="lazy">
+    <img src="assets/tanggua.jpg" alt="" loading="lazy">
+    <img src="assets/labazhou.jpg" alt="" loading="lazy">
+    <img src="assets/chunbing.jpg" alt="" loading="lazy">
+    <img src="assets/tangyuan.jpg" alt="" loading="lazy">
+    <img src="assets/qingtuan.jpg" alt="" loading="lazy">
+    <img src="assets/zongzi.jpg" alt="" loading="lazy">
+    <img src="assets/qiaoguo.jpg" alt="" loading="lazy">
+    <img src="assets/yuebing.jpg" alt="" loading="lazy">
+    <img src="assets/chongyanggao.jpg" alt="" loading="lazy">
+  </div>
+
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="audio-bed" aria-hidden="true">
+  <audio id="bgm" src="assets/bgm.wav" loop preload="auto"></audio>
+  <audio id="sfxClick" src="assets/sfx-click.wav" preload="auto"></audio>
+  <audio id="sfxOk" src="assets/sfx-ok.wav" preload="auto"></audio>
+  <audio id="sfxNo" src="assets/sfx-no.wav" preload="auto"></audio>
+  <audio id="sfxServe" src="assets/sfx-serve.wav" preload="auto"></audio>
+</div>
+
+<script>
+/* ================= 数据 ================= */
+const CHEFS = {
+  boy:{ name:'阿福', img:'assets/chef-boy.jpg', lines:[
+    '先看清菜谱，把要用的料挑出来。',
+    '下料得按顺序，乱了味道就散。',
+    '盯住火苗，手上的准头最要紧。',
+    '最后一步，好看也是本事。'
+  ]},
+  girl:{ name:'阿巧', img:'assets/chef-girl.jpg', lines:[
+    '料不在多，在对。挑齐了再动手。',
+    '一道菜有自己的次序，别抢。',
+    '火候到了就起锅，别贪那半秒。',
+    '摆盘是给菜添一句好话。'
+  ]}
+};
+
+const DISHES = [
+  {
+    id:'jiaozi', name:'饺子', fest:'春节', date:'除夕 · 更岁交子',
+    img:'assets/jiaozi.jpg', tag:'形似元宝，招财进宝',
+    need:['面粉','猪肉馅','白菜','姜末'], extras:['糯米','粽叶','豆沙','艾草'],
+    steps:['和面醒面','擀成圆皮','调馅拌菜','捏褶包饺','下锅煮熟'],
+    garnish:['香醋','蒜泥','辣油'], best:0,
+    origin:'饺子古称“娇耳”。相传东汉张仲景用面皮包上驱寒的药材，做“祛寒娇耳汤”分给冻伤耳朵的乡邻。除夕子时吃，取“更岁交子”的意思。',
+    meaning:'形似元宝，招财进宝；一家人围坐包饺子，是北方年夜饭的团圆仪式。',
+    note:'有的地方会在饺子里包一枚洗净的硬币，谁吃到谁新年顺遂。'
+  },
+  {
+    id:'niangao', name:'年糕', fest:'春节', date:'正月初一 · 年年高',
+    img:'assets/niangao.jpg', tag:'年年高升，甜糯迎春',
+    need:['糯米粉','红糖','干桂花','清水'], extras:['粽叶','面粉','咸蛋黄','艾草'],
+    steps:['糯米浸泡','磨浆压干','上笼蒸透','反复捶打','切片撒桂花'],
+    garnish:['桂花','红糖汁','芝麻'], best:0,
+    origin:'“糕”与“高”同音，明清时“年糕”之名已很流行。江南做水磨年糕，北方多用黄米，一南一北各有滋味。',
+    meaning:'年年高升。年夜饭上的甜口年糕，寄的是一年比一年高的盼头。',
+    note:'苏州人过年吃桂花糖年糕，宁波水磨年糕则更适合切片炒年糕。'
+  },
+  {
+    id:'babaofan', name:'八宝饭', fest:'春节', date:'江南年夜饭 · 压轴甜菜',
+    img:'assets/babaofan.jpg', tag:'八宝聚碗，甜甜蜜蜜',
+    need:['糯米','红豆沙','红枣','莲子','桂圆'], extras:['粽叶','猪肉','艾草','面粉'],
+    steps:['糯米蒸熟','拌糖与猪油','碗底铺果料','填米压紧','回笼蒸透扣盘'],
+    garnish:['糖桂花','蜜枣','瓜子仁'], best:0,
+    origin:'江南年夜饭的收尾甜菜，用糯米垫底、果料铺面，蒸透后倒扣成一座小山。“八宝”说的是配料丰盛。',
+    meaning:'甜甜蜜蜜、团团圆圆，八样果料象征富足有余。',
+    note:'常见的八样是红枣、莲子、桂圆、蜜枣、瓜子仁、核桃、葡萄干和豆沙。'
+  },
+  {
+    id:'tanggua', name:'糖瓜', fest:'小年', date:'腊月廿三 · 祭灶',
+    img:'assets/tanggua.jpg', tag:'二十三，糖瓜粘',
+    need:['麦芽糖','白芝麻','清水'], extras:['糯米粉','红豆','粽叶','姜'],
+    steps:['麦芽糖小火化开','反复拉扯','塑成瓜形','裹上芝麻','晾凉定型'],
+    garnish:['白芝麻','花生碎'], best:0,
+    origin:'小年祭灶，用糖供奉灶王爷，盼他“上天言好事，下界保平安”。北方民谚说“二十三，糖瓜粘”。',
+    meaning:'粘住灶王的嘴，多说好话；也寓意日子越过越甜。',
+    note:'糖瓜是麦芽糖做的，天冷冻得脆，一进暖屋就变黏，得含着慢慢化。'
+  },
+  {
+    id:'labazhou', name:'腊八粥', fest:'腊八', date:'腊月初八 · 五谷合煮',
+    img:'assets/labazhou.jpg', tag:'一锅五谷，暖过寒冬',
+    need:['大米','红豆','花生','红枣','莲子'], extras:['粽叶','艾草','猪肉','面粉'],
+    steps:['豆类泡一夜','淘米洗净','同锅下料','大火烧开转小火慢熬','加糖调味'],
+    garnish:['桂圆','糖桂花','松子'], best:0,
+    origin:'腊月初八煮粥相沿成俗，寺院施粥、邻里合煮，宋代笔记里已见记载。',
+    meaning:'五谷丰登、驱寒祈福；一锅粥合了百家米，也象征邻里和睦。',
+    note:'各地配料不同，讲究“七宝五味”，八样、十几样都常见，家里有什么就放什么。'
+  },
+  {
+    id:'chunbing', name:'春饼', fest:'立春', date:'立春 · 咬春',
+    img:'assets/chunbing.jpg', tag:'一张薄饼，咬住春天',
+    need:['面粉','豆芽','韭黄','酱肉'], extras:['艾草','粽叶','豆沙','椰蓉'],
+    steps:['烫面','醒面','两剂合擀','上铛烙熟','卷菜而食'],
+    garnish:['甜面酱','葱丝','香菜'], best:0,
+    origin:'立春“咬春”，用薄饼卷时蔬，是迎春的老规矩。饼要薄得透光，卷起来才不散。',
+    meaning:'咬住春天、五谷丰登；卷合菜也象征一家和睦。',
+    note:'北方吃春饼，南方多吃炸春卷，一薄一脆，都是咬春。'
+  },
+  {
+    id:'tangyuan', name:'汤圆', fest:'元宵节', date:'正月十五 · 上元夜',
+    img:'assets/tangyuan.jpg', tag:'一碗浮圆，团团圆圆',
+    need:['糯米粉','黑芝麻','猪油','白糖'], extras:['粽叶','艾草','咸蛋黄','花生壳'],
+    steps:['芝麻炒香碾碎','拌糖与猪油做馅','糯米粉加水揉团','包馅搓圆','下锅煮至浮起'],
+    garnish:['干桂花','米酒','姜汁'], best:0,
+    origin:'宋代已有“浮圆子”，因煮熟浮起而得名。上元夜吃圆子，取的就是团圆。',
+    meaning:'团团圆圆。南方“包”汤圆，北方“滚”元宵，做法不同，心意一样。',
+    note:'甜馅有芝麻、豆沙、花生；也有鲜肉汤圆，咸鲜多汁，江浙一带很常见。'
+  },
+  {
+    id:'qingtuan', name:'青团', fest:'清明', date:'清明前后 · 艾草青',
+    img:'assets/qingtuan.jpg', tag:'一抹青绿，祭祖迎春',
+    need:['糯米粉','艾草','红豆沙','白糖'], extras:['粽叶','猪肉','芝麻','桂花'],
+    steps:['采艾草焯水','捣汁和粉','揉成青绿面团','包豆沙收口','上笼蒸熟'],
+    garnish:['松子','椰蓉'], best:0,
+    origin:'清明前后吃青团，与寒食禁火、吃冷食的旧俗相关，江南尤其兴盛。',
+    meaning:'祭祖追远，也在这一抹青色里迎春。',
+    note:'除艾草外也用浆麦草、鼠曲草，颜色深浅与清香各有不同。'
+  },
+  {
+    id:'zongzi', name:'粽子', fest:'端午', date:'五月初五 · 龙舟竞渡',
+    img:'assets/zongzi.jpg', tag:'箬叶裹米，纪念屈原',
+    need:['糯米','粽叶','红枣','棉绳'], extras:['面粉','艾草','桂花','芝麻'],
+    steps:['糯米泡透','粽叶煮软洗净','折叶成斗','填米放枣','捆扎','大锅煮透'],
+    garnish:['白糖','蜂蜜','咸蛋黄'], best:0,
+    origin:'相传为祭屈原投江，百姓以粽投水；更早的春秋时期已有“角黍”之名。',
+    meaning:'纪念屈原，也借粽叶的清香驱邪避暑。',
+    note:'南方咸粽包鲜肉蛋黄，北方甜粽裹红枣豆沙；形状有三角、四角、枕头粽。'
+  },
+  {
+    id:'qiaoguo', name:'巧果', fest:'七夕', date:'七月初七 · 乞巧',
+    img:'assets/qiaoguo.jpg', tag:'一枚巧果，求一双巧手',
+    need:['面粉','白糖','鸡蛋','芝麻'], extras:['艾草','粽叶','猪肉','豆沙'],
+    steps:['面粉过筛','加糖蛋和面','醒面擀薄','木模压花','下油锅炸酥'],
+    garnish:['糖霜','芝麻','桂花'], best:0,
+    origin:'七夕“乞巧”，女子制巧果、穿针乞巧，向织女讨一双巧手。',
+    meaning:'心灵手巧；巧果也是旧时送给心上人的小点心。',
+    note:'巧果多用木模压出花鸟鱼虫的纹样，山东胶东一带至今流行。'
+  },
+  {
+    id:'yuebing', name:'月饼', fest:'中秋', date:'八月十五 · 月圆人圆',
+    img:'assets/yuebing.jpg', tag:'圆如满月，分而食之',
+    need:['面粉','转化糖浆','莲蓉','咸蛋黄'], extras:['艾草','粽叶','豆芽','姜'],
+    steps:['熬转化糖浆','和面醒发','包馅收口','压模成型','刷蛋液','入炉烘烤'],
+    garnish:['蛋液','芝麻'], best:0,
+    origin:'中秋祭月、分食月饼，明代文献里已明确记载月饼是中秋应节之物。',
+    meaning:'圆如满月，象征团圆；一块月饼切开分食，是一家人的分享。',
+    note:'广式糖浆皮、苏式酥皮、京式提浆、滇式云腿，各有各的拥趸。'
+  },
+  {
+    id:'chongyanggao', name:'重阳糕', fest:'重阳', date:'九月初九 · 登高敬老',
+    img:'assets/chongyanggao.jpg', tag:'糕代登高，步步高升',
+    need:['粘米粉','糯米粉','红枣','栗子'], extras:['粽叶','艾草','咸蛋黄','豆沙'],
+    steps:['米粉拌糖过筛','分层筛入笼屉','铺枣与栗子','上笼蒸透','切块插彩旗'],
+    garnish:['彩纸小旗','桂花','芝麻'], best:0,
+    origin:'重阳登高、饮菊花酒、吃重阳糕。“糕”谐“高”，以吃糕代替登高，是取巧的老讲究。',
+    meaning:'步步高升、延年益寿；重阳也是敬老的日子。',
+    note:'讲究的重阳糕做九层，上面插彩色小旗，取“重阳”的意思。'
+  }
+];
+
+const MOOD = ['再试一次','还行','好手艺'];
+
+/* ================= 状态 ================= */
+const state = {
+  chef:null,
+  dish:null,
+  stage:0,
+  picked:[],
+  stepIdx:0,
+  potChips:[],
+  score:100,
+  firePos:0,
+  fireRaf:0,
+  garnish:null,
+  musicOn:true,
+  soundOn:true,
+  progress:{}
+};
+const SAVE_KEY = 'shijie-kitchen-v1';
+
+function load(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return;
+    const obj = JSON.parse(raw);
+    if(obj && typeof obj === 'object'){
+      state.chef = obj.chef === 'girl' ? 'girl' : (obj.chef === 'boy' ? 'boy' : null);
+      state.progress = (obj.progress && typeof obj.progress === 'object') ? obj.progress : {};
+      if(typeof obj.musicOn === 'boolean') state.musicOn = obj.musicOn;
+      if(typeof obj.soundOn === 'boolean') state.soundOn = obj.soundOn;
+    }
+  }catch(e){ /* 忽略损坏的存档 */ }
+}
+function save(){
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      chef:state.chef, progress:state.progress,
+      musicOn:state.musicOn, soundOn:state.soundOn
+    }));
+  }catch(e){ /* 隐私模式下静默失败 */ }
+}
+load();
+
+/* ================= 小工具 ================= */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+let toastTimer = 0;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('is-on'), 1900);
+}
+function starSvg(on){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (on ? '' : ' class="off"') + '>'
+    + '<path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.3l-6.1 3.5 1.5-6.7L2.3 9.5l6.8-.7z" fill="' + (on ? '#C29B4A' : '#C8B69B') + '"/></svg>';
+}
+function starRow(n, total){
+  let s = '';
+  for(let i = 0; i < (total || 3); i++) s += starSvg(i < n);
+  return s;
+}
+function chefObj(){ return CHEFS[state.chef] || CHEFS.boy; }
+function dishById(id){ return DISHES.filter(d => d.id === id)[0]; }
+
+/* ================= 声音 ================= */
+const SFX = {};
+function initAudio(){
+  SFX.click = $('#sfxClick');
+  SFX.ok = $('#sfxOk');
+  SFX.no = $('#sfxNo');
+  SFX.serve = $('#sfxServe');
+}
+function playSfx(name){
+  if(!state.soundOn) return;
+  const el = SFX[name];
+  if(!el) return;
+  try{
+    el.pause();
+    el.currentTime = 0;
+    const p = el.play();
+    if(p && p.catch) p.catch(function(){ /* 未获手势授权时忽略 */ });
+  }catch(e){ /* 静默 */ }
+}
+function startBgm(){
+  if(!state.musicOn) return;
+  const b = $('#bgm');
+  if(!b) return;
+  b.volume = 0.3;
+  if(!b.paused) return;
+  const p = b.play();
+  if(p && p.catch) p.catch(function(){ /* 等下一次手势 */ });
+}
+function pauseBgm(){
+  const b = $('#bgm');
+  if(b) b.pause();
+}
+function renderSound(){
+  const m = $('#btnMusic'), s = $('#btnSound');
+  if(m){
+    m.textContent = '音乐 ' + (state.musicOn ? '开' : '关');
+    m.classList.toggle('is-off', !state.musicOn);
+  }
+  if(s){
+    s.textContent = '音效 ' + (state.soundOn ? '开' : '关');
+    s.classList.toggle('is-off', !state.soundOn);
+  }
+}
+
+/* ================= 视图切换 ================= */
+function show(name){
+  $$('.screen').forEach(s => s.classList.remove('is-active'));
+  const node = $('#screen-' + name);
+  if(node) node.classList.add('is-active');
+  window.scrollTo({top:0, behavior:'auto'});
+}
+
+/* ================= 开场 ================= */
+function renderStart(){
+  $$('.chef-card').forEach(card => {
+    card.classList.toggle('is-on', card.dataset.chef === state.chef);
+  });
+  const btn = $('#btnStart');
+  const note = $('#startNote');
+  if(state.chef){
+    btn.disabled = false;
+    note.textContent = '已选：' + chefObj().name;
+  }else{
+    btn.disabled = true;
+    note.textContent = '先挑一位小厨师';
+  }
+}
+
+/* ================= 菜品单 ================= */
+function renderMap(){
+  const doneCount = DISHES.filter(d => state.progress[d.id]).length;
+  const cards = DISHES.map(d => {
+    const rec = state.progress[d.id];
+    const stars = rec ? Math.max(1, Math.min(3, rec.stars || 1)) : 0;
+    return '<button class="dish-card' + (rec ? '' : ' locked') + '" type="button" data-act="open-dish" data-id="' + d.id + '">'
+      + (rec ? '<span class="seal dcard-seal">已制</span>' : '')
+      + '<img src="' + d.img + '" alt="' + d.name + '">'
+      + '<span class="dish-meta">'
+      +   '<span class="dish-name">' + d.name + '</span>'
+      +   '<span class="dish-fest">' + d.fest + '</span>'
+      +   '<span class="dish-stars">' + starRow(stars) + '</span>'
+      + '</span>'
+      + '</button>';
+  }).join('');
+
+  $('#screen-map').innerHTML =
+    '<div class="map-head">'
+    + '<div class="map-title"><h2>时节菜牌</h2><small>按节令排，一年十二道</small></div>'
+    + '<div class="map-side">'
+    +   '<span class="counter">已制 <b>' + doneCount + '</b> / 12</span>'
+    +   '<button class="btn ghost sm" type="button" data-act="change-chef">换小厨师</button>'
+    + '</div>'
+    + '</div>'
+    + '<div class="dish-grid">' + cards + '</div>'
+    + '<div class="foot-note"><span>点上菜牌即开灶，做完会附一页食帖</span><span>' + chefObj().name + ' 掌勺</span></div>';
+}
+
+/* ================= 做菜台 ================= */
+function stageTitle(){
+  return ['一 · 备料','二 · 下锅','三 · 掌火','四 · 摆盘'][state.stage];
+}
+function renderCook(){
+  const d = state.dish;
+  const nav = ['备料','下锅','掌火','摆盘'].map((t, i) =>
+    '<span class="' + (i === state.stage ? 'is-on' : (i < state.stage ? 'is-done' : '')) + '">' + t + '</span>'
+    + (i < 3 ? '<i></i>' : '')
+  ).join('');
+
+  const headings = [
+    {t:'把料备齐', h:'这道菜要 ' + d.need.length + ' 样料，从案板上挑出来。多挑一样都算错。'},
+    {t:'按次序下锅', h:'每道菜有它的先后，点错一步就得重来。'},
+    {t:'看住火候', h:'火苗走到金色区间时起锅，越靠中间越好。'},
+    {t:'摆盘上桌', h:'最后添一样点缀，这道菜就成了。'}
+  ][state.stage];
+
+  let body = '';
+  if(state.stage === 0){
+    body = '<div class="pool">' + state.pool.map((w, i) =>
+      '<button class="ing' + (state.picked.indexOf(w) > -1 ? ' is-used' : '') + '" type="button" data-act="pick-ing" data-i="' + i + '">' + w + '</button>'
+    ).join('') + '</div>';
+  }else if(state.stage === 1){
+    body = '<div class="step-pool">' + state.stepView.map((s, i) => {
+      const done = state.stepsDone.indexOf(s) > -1;
+      return '<button class="step-item' + (done ? ' is-done' : '') + '" type="button" data-act="pick-step" data-i="' + i + '">'
+        + '<span class="no">' + (done ? '·' : '') + '</span><span>' + s + '</span></button>';
+    }).join('') + '</div>';
+  }else if(state.stage === 2){
+    body = '<div class="fire-wrap">'
+      + '<div class="fire-track" id="fireTrack">'
+      +   '<div class="fire-zone" id="fireZone" style="left:' + state.zone[0] + '%;right:' + (100 - state.zone[1]) + '%"><span>起锅</span></div>'
+      +   '<div class="fire-needle" id="fireNeedle" style="left:0"></div>'
+      + '</div>'
+      + '<div class="fire-scale"><span>小火</span><span>中火</span><span>大火</span></div>'
+      + '<div class="fire-result" id="fireResult"></div>'
+      + '</div>';
+  }else{
+    body = '<div class="garnish-row">' + d.garnish.map((g, i) =>
+      '<button class="garnish' + (state.garnish === i ? ' is-on' : '') + '" type="button" data-act="pick-garnish" data-i="' + i + '">' + g + '</button>'
+    ).join('') + '</div>';
+  }
+
+  let foot = '';
+  if(state.stage === 0){
+    foot = '<span class="foot-tip">已备 ' + state.picked.length + ' / ' + d.need.length + '</span>';
+  }else if(state.stage === 1){
+    foot = '<span class="foot-tip">第 ' + (state.stepsDone.length + 1) + ' 步 · 共 ' + d.steps.length + ' 步</span>';
+  }else if(state.stage === 2){
+    foot = '<button class="btn" type="button" data-act="fire-go">起锅</button><span class="foot-tip">火苗来回跑，看准了再按</span>';
+  }else{
+    foot = '<button class="btn" type="button" data-act="serve"' + (state.garnish === null ? ' disabled' : '') + '>端上桌</button>'
+      + '<span class="foot-tip">选一样点缀</span>';
+  }
+
+  $('#screen-cook').innerHTML =
+    '<div class="cook-head">'
+    + '<div class="cook-id"><button class="btn ghost sm" type="button" data-act="to-map">菜牌</button>'
+    +   '<h2>' + d.name + '</h2><span class="fest">' + d.fest + ' · ' + d.date + '</span></div>'
+    + '<div class="steps-nav">' + nav + '</div>'
+    + '</div>'
+    + '<div class="cook-grid">'
+    +   '<div class="stage-card">'
+    +     '<img class="stage-bg" src="assets/kitchen.jpg" alt="中式灶台">'
+    +     '<div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>'
+    +     '<span class="stage-label">' + stageTitle() + '</span>'
+    +     '<div class="stage-veil" aria-hidden="true"></div>'
+    +     '<div class="pot-row">' + (state.potChips.length
+            ? state.potChips.map(c => '<span class="ing-chip">' + c + '</span>').join('')
+            : '<span class="pot-empty">案板还空着</span>') + '</div>'
+    +   '</div>'
+    +   '<div class="work-card">'
+    +     '<div class="chef-note">'
+    +       '<img src="' + chefObj().img + '" alt="' + chefObj().name + '">'
+    +       '<div class="speech"><b>' + chefObj().name + '：</b>' + chefObj().lines[state.stage] + '</div>'
+    +     '</div>'
+    +     '<h3 class="stage-title">' + headings.t + '</h3>'
+    +     '<p class="stage-hint">' + headings.h + '</p>'
+    +     '<div class="stage-body">' + body + '</div>'
+    +     '<div class="stage-foot">' + foot + '</div>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="cook-foot">'
+    +   '<span>本桌得分<b>' + Math.round(state.score) + '</b></span>'
+    +   '<span>做错一步扣分，扣到四十分为止</span>'
+    + '</div>';
+
+  if(state.stage === 2) startFire();
+}
+
+function startFire(){
+  cancelAnimationFrame(state.fireRaf);
+  const needle = $('#fireNeedle');
+  if(!needle) return;
+  let pos = 0, dir = 1, last = 0;
+  const speed = 78; // 每秒走动百分比
+  function loop(ts){
+    if(!last) last = ts;
+    const dt = Math.min(64, ts - last) / 1000;
+    last = ts;
+    pos += dir * speed * dt;
+    if(pos >= 100){ pos = 100; dir = -1; }
+    if(pos <= 0){ pos = 0; dir = 1; }
+    state.firePos = pos;
+    needle.style.left = pos + '%';
+    state.fireRaf = requestAnimationFrame(loop);
+  }
+  state.fireRaf = requestAnimationFrame(loop);
+}
+
+/* ================= 出菜 ================= */
+function starsOf(score){
+  if(score >= 95) return 3;
+  if(score >= 78) return 2;
+  return 1;
+}
+function finishDish(){
+  cancelAnimationFrame(state.fireRaf);
+  const d = state.dish;
+  const score = Math.max(40, Math.round(state.score));
+  const stars = starsOf(score);
+  const old = state.progress[d.id];
+  if(!old || stars > old.stars || (stars === old.stars && score > (old.score || 0))){
+    state.progress[d.id] = {stars: stars, score: score};
+    save();
+  }
+  renderDone(stars, score);
+  show('done');
+}
+
+function renderDone(stars, score){
+  const d = state.dish;
+  const idx = DISHES.indexOf(d);
+  const next = DISHES[idx + 1];
+  const doneCount = DISHES.filter(x => state.progress[x.id]).length;
+  $('#screen-done').innerHTML =
+    '<div class="cook-head">'
+    + '<div class="cook-id"><h2>出锅</h2><span class="fest">' + chefObj().name + ' 掌勺 · 本桌得分 ' + score + '</span></div>'
+    + '<button class="btn ghost sm" type="button" data-act="to-map">回菜牌</button>'
+    + '</div>'
+    + '<div class="done-card">'
+    +   '<div class="dish-hero"><img src="' + d.img + '" alt="' + d.name + '"><span class="seal">' + d.fest + '</span></div>'
+    +   '<div class="info">'
+    +     '<div class="stars-big">' + starRow(stars) + '<em>' + (stars === 3 ? '一桌好菜' : stars === 2 ? '像模像样' : '还能再来') + '</em></div>'
+    +     '<h2>' + d.name + '</h2>'
+    +     '<div class="fest-line">' + d.fest + ' · ' + d.date + '</div>'
+    +     '<p class="tagline">' + d.tag + '</p>'
+    +     '<div class="intro-block"><h4>由来</h4><p>' + d.origin + '</p></div>'
+    +     '<div class="intro-block"><h4>寓意</h4><p>' + d.meaning + '</p></div>'
+    +     '<div class="intro-block"><h4>小知识</h4><p>' + d.note + '</p></div>'
+    +     '<div class="intro-block"><h4>食帖</h4><p>已集 ' + doneCount + ' / 12 道。'
+    +       (next ? '下一道是「' + next.name + '」，' + next.fest + '的手艺。' : '十二道全做齐了，四时的味道都在这一册里。') + '</p></div>'
+    +     '<div class="done-actions">'
+    +       (next ? '<button class="btn" type="button" data-act="open-dish" data-id="' + next.id + '">做下一道</button>' : '')
+    +       '<button class="btn ghost" type="button" data-act="open-dish" data-id="' + d.id + '">再做一次</button>'
+    +     '</div>'
+    +   '</div>'
+    + '</div>';
+}
+
+/* ================= 开局与交互 ================= */
+function startDish(id){
+  const d = dishById(id);
+  if(!d) return;
+  state.dish = d;
+  state.stage = 0;
+  state.score = 100;
+  state.picked = [];
+  state.stepsDone = [];
+  state.potChips = [];
+  state.garnish = null;
+  state.stepView = shuffle(d.steps);
+  state.pool = shuffle(d.need.concat(d.extras));
+  state.zone = [30 + Math.random() * 16, 0];
+  state.zone[1] = state.zone[0] + 16;
+  cancelAnimationFrame(state.fireRaf);
+  renderCook();
+  show('cook');
+}
+
+function nextStage(){
+  if(state.stage >= 3) return;
+  state.stage += 1;
+  if(state.stage === 2){
+    state.zone = [24 + Math.random() * 30, 0];
+    state.zone[1] = Math.min(96, state.zone[0] + 16);
+  }
+  renderCook();
+}
+
+document.addEventListener('click', function(ev){
+  const t = ev.target.closest('[data-act]');
+  if(!t) return;
+  const act = t.dataset.act;
+
+  if(act === 'choose-chef'){
+    state.chef = t.dataset.chef;
+    save();
+    renderStart();
+    return;
+  }
+  if(act === 'start'){
+    if(!state.chef){ toast('先挑一位小厨师'); return; }
+    renderMap();
+    show('map');
+    return;
+  }
+  if(act === 'change-chef'){
+    renderStart();
+    show('start');
+    return;
+  }
+  if(act === 'to-map'){
+    renderMap();
+    show('map');
+    return;
+  }
+  if(act === 'open-dish'){
+    startDish(t.dataset.id);
+    return;
+  }
+
+  /* 备料 */
+  if(act === 'pick-ing'){
+    if(state.stage !== 0) return;
+    const word = state.pool[Number(t.dataset.i)];
+    if(state.picked.indexOf(word) > -1) return;
+    if(state.dish.need.indexOf(word) > -1){
+      state.picked.push(word);
+      state.potChips.push(word);
+      playSfx('ok');
+      if(state.picked.length === state.dish.need.length){
+        toast('料已备齐');
+        setTimeout(nextStage, 420);
+      }
+      renderCook();
+    }else{
+      state.score = Math.max(40, state.score - 6);
+      playSfx('no');
+      t.classList.add('is-wrong');
+      toast('「' + word + '」不是这道菜的料');
+      setTimeout(() => t.classList.remove('is-wrong'), 460);
+    }
+    return;
+  }
+
+  /* 下锅 */
+  if(act === 'pick-step'){
+    if(state.stage !== 1) return;
+    const step = state.stepView[Number(t.dataset.i)];
+    if(state.stepsDone.indexOf(step) > -1) return;
+    const expect = state.dish.steps[state.stepsDone.length];
+    if(step === expect){
+      state.stepsDone.push(step);
+      state.potChips.push(step);
+      playSfx('ok');
+      if(state.stepsDone.length === state.dish.steps.length){
+        toast('该掌火了');
+        setTimeout(nextStage, 420);
+      }
+      renderCook();
+    }else{
+      state.score = Math.max(40, state.score - 8);
+      playSfx('no');
+      t.classList.add('is-wrong');
+      toast('先做「' + expect + '」');
+      setTimeout(() => t.classList.remove('is-wrong'), 460);
+    }
+    return;
+  }
+
+  /* 掌火 */
+  if(act === 'fire-go'){
+    if(state.stage !== 2) return;
+    cancelAnimationFrame(state.fireRaf);
+    const pos = state.firePos;
+    const center = (state.zone[0] + state.zone[1]) / 2;
+    const dist = Math.abs(pos - center);
+    let label, penalty;
+    if(dist <= 3){ label = '火候正好'; penalty = 0; }
+    else if(dist <= 6){ label = '稍稍偏了一点'; penalty = 5; }
+    else { label = '火候差了些'; penalty = 12; }
+    state.score = Math.max(40, state.score - penalty);
+    playSfx(penalty === 0 ? 'ok' : 'no');
+    const res = $('#fireResult');
+    if(res) res.textContent = label + '（' + (penalty === 0 ? '不加不减' : '扣 ' + penalty + ' 分') + '）';
+    toast(label);
+    setTimeout(nextStage, 760);
+    return;
+  }
+
+  /* 摆盘 */
+  if(act === 'pick-garnish'){
+    if(state.stage !== 3) return;
+    state.garnish = Number(t.dataset.i);
+    renderCook();
+    return;
+  }
+  if(act === 'serve'){
+    if(state.stage !== 3 || state.garnish === null) return;
+    if(state.garnish !== state.dish.best){
+      state.score = Math.max(40, state.score - 5);
+    }
+    playSfx('serve');
+    finishDish();
+    return;
+  }
+
+  /* 声音开关 */
+  if(act === 'toggle-music'){
+    state.musicOn = !state.musicOn;
+    save();
+    renderSound();
+    if(state.musicOn) startBgm(); else pauseBgm();
+    return;
+  }
+  if(act === 'toggle-sound'){
+    state.soundOn = !state.soundOn;
+    save();
+    renderSound();
+    if(state.soundOn) playSfx('click');
+    return;
+  }
+});
+
+/* ================= 启动 ================= */
+(function boot(){
+  initAudio();
+  renderSound();
+
+  /* 点击音效：除动作自带反馈音的按钮外，其余点击都响一声 */
+  document.addEventListener('pointerdown', function(ev){
+    const el = ev.target;
+    if(!el || !el.closest) return;
+    if(!el.closest('#app') && !el.closest('.sound-bar')) return;
+    startBgm();
+    const t = el.closest('[data-act]');
+    const act = t ? t.dataset.act : '';
+    if(act === 'pick-ing' || act === 'pick-step' || act === 'fire-go' || act === 'serve') return;
+    playSfx('click');
+  }, true);
+
+  const chefs = $('#chefs');
+  if(chefs){
+    $$('.chef-card', chefs).forEach(card => {
+      card.addEventListener('click', () => {
+        state.chef = card.dataset.chef;
+        save();
+        renderStart();
+      });
+    });
+  }
+  const startBtn = $('#btnStart');
+  if(startBtn){
+    startBtn.addEventListener('click', () => {
+      if(!state.chef){ toast('先挑一位小厨师'); return; }
+      renderMap();
+      show('map');
+    });
+  }
+  renderStart();
+})();
+</script>
+</body>
+</html>
